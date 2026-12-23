@@ -1,0 +1,62 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+ RUN  v5.1.2 D:/Awaaz/apps/api
+ ✓ tests/api/auth.test.ts > OTP login > rejects an invalid phone number 23ms
+ ✓ tests/api/auth.test.ts > OTP login > issues a 6-digit code that is stored only as a hash 16ms
+ ✓ tests/api/auth.test.ts > OTP login > first owner login creates a new business; second login reuses it 63ms
+ ✓ tests/api/auth.test.ts > OTP login > a wrong code counts an attempt; the code locks after 5 wrong attempts 58ms
+ ✓ tests/api/auth.test.ts > OTP login > an expired code is rejected 13ms
+ ✓ tests/api/auth.test.ts > OTP login > a code can be used only once 29ms
+ ✓ tests/api/auth.test.ts > OTP login > rate-limits code requests per phone 20ms
+ ✓ tests/api/auth.test.ts > OTP login > customer login does not create a business 22ms
+ ✓ tests/api/auth.test.ts > JWT and refresh tokens > rejects missing, malformed, wrongly signed, alg=none and wrong-audience tokens 12ms
+ ✓ tests/api/auth.test.ts > JWT and refresh tokens > rejects an expired access token 3ms
+ ✓ tests/api/auth.test.ts > JWT and refresh tokens > rotates refresh tokens and revokes the family when an old one is reused 49ms
+ ✓ tests/api/auth.test.ts > JWT and refresh tokens > logout revokes the refresh token 39ms
+ ✓ tests/api/auth.test.ts > role-based access and onboarding > a customer cannot use owner endpoints 27ms
+ ✓ tests/api/auth.test.ts > role-based access and onboarding > onboarding: language (one of six) then spoken name 93ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 1. A cannot list B's customers 9ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 2. A cannot read B's customer by id (404, not 403, so existence is not leaked) 7ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 3. A cannot update B's customer by id 12ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 4. a tenantId supplied in the body, query or a header is ignored 15ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 5. a query without tenant context is refused (fail closed) 2ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 6. uniqueness is per tenant: A may reuse B's customer phone, but not its own twice 16ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 7. a forged token for B signed with the wrong key is rejected 4ms
+ ✓ tests/api/security.test.ts > security hardening > sends secure headers and hides the framework 17ms
+ ✓ tests/api/security.test.ts > security hardening > CORS allows the web origin and not others 6ms
+ ✓ tests/api/security.test.ts > security hardening > propagates a request id 6ms
+ ✓ tests/api/security.test.ts > security hardening > rejects oversized and malformed JSON bodies 13ms
+ ✓ tests/api/security.test.ts > security hardening > does not accept query-operator injection in JSON fields 5ms
+ ✓ tests/api/security.test.ts > security hardening > API responses are not cacheable and errors have one shape 6ms
+ ✓ tests/api/security.test.ts > security hardening > readiness reports dependencies 2ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > stamps tenantId from context on save 4ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > fails closed: query without tenant context is refused 4ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > fails closed: save without tenant context is refused 1ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > only returns the current tenant's documents 5ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > refuses a filter that names another tenant 1ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > cannot update or delete another tenant's document by id 10ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > refuses moving a document to another tenant 1ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > scopes aggregate pipelines 7ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > stamps insertMany and refuses foreign tenantId in it 5ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > refuses unsafe operations (bulkWrite, estimatedDocumentCount) 1ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > enforces per-tenant uniqueness 2ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > customer scope requires a customer login 0ms
+ ✓ tests/unit/text.test.ts > normalizePhone > 03001234567 -> +923001234567 1ms
+ ✓ tests/unit/text.test.ts > normalizePhone > 0300-1234567 -> +923001234567 0ms
+ ✓ tests/unit/text.test.ts > normalizePhone > +92 300 1234567 -> +923001234567 0ms
+ ✓ tests/unit/text.test.ts > normalizePhone > 923001234567 -> +923001234567 0ms
+ ✓ tests/unit/text.test.ts > normalizePhone > rejects 12345 0ms
+ ✓ tests/unit/text.test.ts > normalizePhone > rejects 04212345678 0ms
+ ✓ tests/unit/text.test.ts > normalizePhone > rejects +14155550100 0ms
+ ✓ tests/unit/text.test.ts > normalizePhone > rejects  0ms
+ ✓ tests/unit/text.test.ts > normalizePhone > rejects 0300123456 0ms
+ ✓ tests/unit/text.test.ts > normalizeName > drops honorifics and punctuation 0ms
+ ✓ tests/unit/text.test.ts > phone masking in logs > masks 0ms
+ ✓ tests/unit/text.test.ts > phone masking in logs > scrubs phones inside strings 0ms
+ Test Files  5 passed (5)
+      Tests  52 passed (52)
+   Start at  09:06:31
+   Duration  3.89s (setup 54%, tests 40%, import 4%, transform 2%, worker 1%)
+    Isolate  5 workers spawned · ~117ms startup each (spawn + environment, per file)
+             at least ~466ms faster with isolate: false — reuses workers across files instead of one per file

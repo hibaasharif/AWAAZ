@@ -1,0 +1,35 @@
+{
+  "_note": "Mock-mode phrasebook: demo/test sentences per language with their English meaning. Drafted with an AI assistant; native-speaker review is recorded in the report's language evaluation.",
+  "ur": {
+    "احمد نے بارہ ہزار روپے کی سلائی مشین خریدی اور دو ہزار روپے ادا کیے": "Ahmed bought a sewing machine for 12000 rupees and he paid 2000 rupees.",
+    "اس مہینے کس نے پیسے نہیں دیے": "Who hasn't paid this month?",
+    "چائے کے پچاس پیکٹ چار سو روپے فی پیکٹ کے حساب سے شامل کرو": "Add 50 packets of tea at 400 each.",
+    "ثنا کو یاد دہانی بھیجو": "Remind Sana.",
+    "آج کی سیل کتنی ہوئی": "What are today's sales?",
+    "احمد نے دو ہزار روپے دیے": "Ahmed paid 2000 rupees."
+  },
+  "pa": {
+    "احمد نے بارہ ہزار روپئے دی سلائی مشین لئی تے دو ہزار روپئے دتے": "Ahmed bought a sewing machine for 12000 rupees and he paid 2000 rupees.",
+    "ایس مہینے کنہے پیسے نئیں دتے": "Who hasn't paid this month?",
+    "چاہ دے پنجاہ پیکٹ چار سو روپئے فی پیکٹ دے حساب نال پا دیو": "Add 50 packets of tea at 400 each.",
+    "اج دی سیل کنی ہوئی": "What are today's sales?"
+  },
+  "ps": {
+    "احمد د دولس زره روپیو د ګنډلو ماشین واخیست او دوه زره روپۍ یې ورکړې": "Ahmed bought a sewing machine for 12000 rupees and he paid 2000 rupees.",
+    "پدې میاشت کې چا پیسې نه دي ورکړې": "Who hasn't paid this month?",
+    "د چایو پنځوس پاکټونه په څلور سوه روپۍ فی پاکټ اضافه کړه": "Add 50 packets of tea at 400 each.",
+    "نن ورځ خرڅلاو څومره وو": "What are today's sales?"
+  },
+  "sd": {
+    "احمد ٻارهن هزار رپين جي سلائي مشين خريد ڪئي ۽ ٻه هزار رپيا ڏنا": "Ahmed bought a sewing machine for 12000 rupees and he paid 2000 rupees.",
+    "هن مهيني ڪنهن پئسا نه ڏنا آهن": "Who hasn't paid this month?",
+    "چانهه جا پنجاهه پيڪٽ چار سو رپيا في پيڪٽ جي حساب سان شامل ڪريو": "Add 50 packets of tea at 400 each.",
+    "اڄ جو وڪرو ڪيترو ٿيو": "What are today's sales?"
+  },
+  "bal": {
+    "احمد ءَ دوازده هزار کلداریں سلائی مشین ءِ گپت ءُ دو هزار کلدار دات": "Ahmed bought a sewing machine for 12000 rupees and he paid 2000 rupees.",
+    "اے ماه ءَ کئیا زر نه داتگ": "Who hasn't paid this month?",
+    "چاه ءِ پنجاه پیکٹ چار سد کلدار ءِ حساب ءَ بیار": "Add 50 packets of tea at 400 each.",
+    "مرچی بها چنت بوت": "What are today's sales?"
+  }
+}

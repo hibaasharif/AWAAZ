@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  api:
+    name: API typecheck & tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    env:
+      NODE_ENV: test
+      BUS: memory
+      JWT_SECRET: ci-jwt-secret-must-be-at-least-32-characters-long
+      OTP_SECRET: ci-otp-secret-must-be-at-least-32-characters-long
+      AI_SERVICE_TOKEN: ci-ai-service-token-value
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+  ai:
+    name: AI mock engine tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai
+    env:
+      AI_ENGINE: mock
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-base.txt pytest httpx
+      - run: pytest tests/test_mock_engine.py
+
+  web:
+    name: Web typecheck & build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build

@@ -1,0 +1,64 @@
+{
+  "mms-1b-all (ASR)": {
+    "ur": [
+      "urd-script_arabic",
+      "urd-script_devanagari",
+      "urd-script_latin"
+    ],
+    "pa": [
+      "pan"
+    ],
+    "ps": [
+      "pus"
+    ],
+    "bal": [
+      "bcc-script_arabic",
+      "bcc-script_latin"
+    ],
+    "sd": [
+      "snd"
+    ],
+    "skr": []
+  },
+  "_mms_adapter_count": 1198,
+  "whisper (ASR)": {
+    "ur": [
+      "<|ur|>"
+    ],
+    "pa": [
+      "<|pa|>"
+    ],
+    "ps": [
+      "<|ps|>"
+    ],
+    "bal": [],
+    "sd": [
+      "<|sd|>"
+    ],
+    "skr": []
+  },
+  "nllb-200 (MT)": {
+    "ur": [
+      "urd_Arab"
+    ],
+    "pa": [
+      "pan_Guru"
+    ],
+    "ps": [
+      "pbt_Arab"
+    ],
+    "bal": [],
+    "sd": [
+      "snd_Arab"
+    ],
+    "skr": []
+  },
+  "madlad400 (MT)": {
+    "ur": [],
+    "pa": [],
+    "ps": [],
+    "bal": [],
+    "sd": [],
+    "skr": []
+  }
+}

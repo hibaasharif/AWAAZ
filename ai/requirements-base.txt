@@ -1,0 +1,8 @@
+# Enough for mock mode (text injection, no models): the default for `docker compose up`. httpx: Groq engine.
+fastapi==0.168.1
+uvicorn[standard]
+pydantic==2.14.4
+python-multipart
+av==19.1.0
+numpy
+httpx

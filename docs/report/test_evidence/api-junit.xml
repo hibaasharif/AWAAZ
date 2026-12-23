@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="199" failures="0" errors="0" time="63.7648972">
+    <testsuite name="tests/api/auth.test.ts" timestamp="2026-12-23T00:34:03.569Z" hostname="Hiba-Sharif" tests="14" failures="0" errors="0" skipped="0" time="3.2358119">
+        <testcase classname="tests/api/auth.test.ts" name="OTP login &gt; rejects an invalid phone number" time="0.0720117">
+        </testcase>
+        <testcase classname="tests/api/auth.test.ts" name="OTP login &gt; issues a 6-digit code that is stored only as a hash" time="0.048817">
+        </testcase>
+        <testcase classname="tests/api/auth.test.ts" name="OTP login &gt; first owner login creates a new business; second login reuses it" time="0.2062535">
+        </testcase>
+        <testcase classname="tests/api/auth.test.ts" name="OTP login &gt; a wrong code counts an attempt; the code locks after 5 wrong attempts" time="0.1644071">
+        </testcase>
+        <testcase classname="tests/api/auth.test.ts" name="OTP login &gt; an expired code is rejected" time="0.0443483">
+        </testcase>
+        <testcase classname="tests/api/auth.test.ts" name="OTP login &gt; a code can be used only once" time="0.0921102">
+        </testcase>
+        <testcase classname="tests/api/auth.test.ts" name="OTP login &gt; rate-limits code requests per phone" time="0.0579527">
+        </testcase>
+        <testcase classname="tests/api/auth.test.ts" name="OTP login &gt; customer login does not create a business" time="0.0681769">
+        </testcase>
+        <testcase classname="tests/api/auth.test.ts" name="JWT and refresh tokens &gt; rejects missing, malformed, wrongly signed, alg=none and wrong-audience tokens" time="0.0394458">
+        </testcase>
+        <testcase classname="tests/api/auth.test.ts" name="JWT and refresh tokens &gt; rejects an expired access token" time="0.0103209">
+        </testcase>
+        <testcase classname="tests/api/auth.test.ts" name="JWT and refresh tokens &gt; rotates refresh tokens and revokes the family when an old one is reused" time="0.1546868">
+        </testcase>
+        <testcase classname="tests/api/auth.test.ts" name="JWT and refresh tokens &gt; logout revokes the refresh token" time="0.1093129">
+        </testcase>
+        <testcase classname="tests/api/auth.test.ts" name="role-based access and onboarding &gt; a customer cannot use owner endpoints" time="0.0790032">
+        </testcase>
+        <testcase classname="tests/api/auth.test.ts" name="role-based access and onboarding &gt; onboarding: language (one of six) then spoken name" time="0.2315128">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/api/cache.test.ts" timestamp="2026-12-23T00:34:03.582Z" hostname="Hiba-Sharif" tests="5" failures="0" errors="0" skipped="0" time="3.1454921">
+        <testcase classname="tests/api/cache.test.ts" name="dashboard cache &gt; first request is a MISS (computed from MongoDB and stored), the next is a HIT" time="0.0452068">
+        </testcase>
+        <testcase classname="tests/api/cache.test.ts" name="dashboard cache &gt; uses tenant-scoped keys: business B never sees A&apos;s cached numbers" time="0.0286476">
+        </testcase>
+        <testcase classname="tests/api/cache.test.ts" name="dashboard cache &gt; is invalidated by events: a payment drops A&apos;s keys (not B&apos;s) and the next read is fresh" time="0.1179498">
+        </testcase>
+        <testcase classname="tests/api/cache.test.ts" name="dashboard cache &gt; falls back to MongoDB when Redis is unavailable (BYPASS), with correct numbers" time="0.0149052">
+        </testcase>
+        <testcase classname="tests/api/cache.test.ts" name="dashboard cache &gt; records the timings as report evidence" time="0.0050128">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/api/catalogue.test.ts" timestamp="2026-12-23T00:34:03.585Z" hostname="Hiba-Sharif" tests="9" failures="0" errors="0" skipped="0" time="2.4881003">
+        <testcase classname="tests/api/catalogue.test.ts" name="suppliers &gt; creates, searches and refuses a duplicate phone" time="0.0780923">
+        </testcase>
+        <testcase classname="tests/api/catalogue.test.ts" name="suppliers &gt; validates input" time="0.0181551">
+        </testcase>
+        <testcase classname="tests/api/catalogue.test.ts" name="products &gt; creates a product with opening stock (recorded as a stock transaction)" time="0.062189">
+        </testcase>
+        <testcase classname="tests/api/catalogue.test.ts" name="products &gt; refuses a duplicate name in the same business (normalised)" time="0.0130044">
+        </testcase>
+        <testcase classname="tests/api/catalogue.test.ts" name="products &gt; updates price and searches" time="0.0638642">
+        </testcase>
+        <testcase classname="tests/api/catalogue.test.ts" name="inventory &gt; stock.add with a price (&quot;add 50 packets of tea at Rs 400 each&quot;)" time="0.0436422">
+        </testcase>
+        <testcase classname="tests/api/catalogue.test.ts" name="inventory &gt; stock.reduce, and refuses taking more than is in stock" time="0.0632659">
+        </testcase>
+        <testcase classname="tests/api/catalogue.test.ts" name="inventory &gt; stock.adjust sets the counted quantity and records the difference" time="0.0529722">
+        </testcase>
+        <testcase classname="tests/api/catalogue.test.ts" name="inventory &gt; rejects zero/negative quantities and unknown products" time="0.0282636">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/api/events.test.ts" timestamp="2026-12-23T00:34:03.590Z" hostname="Hiba-Sharif" tests="11" failures="0" errors="0" skipped="0" time="3.7147532">
+        <testcase classname="tests/api/events.test.ts" name="consumer reliability (consume wrapper) &gt; is idempotent: the same event delivered twice is handled once" time="0.0704423">
+        </testcase>
+        <testcase classname="tests/api/events.test.ts" name="consumer reliability (consume wrapper) &gt; retries a failing handler with backoff and records the attempts" time="0.0556344">
+        </testcase>
+        <testcase classname="tests/api/events.test.ts" name="consumer reliability (consume wrapper) &gt; sends a message that keeps failing to the dead-letter topic, with the error" time="0.0770066">
+        </testcase>
+        <testcase classname="tests/api/events.test.ts" name="consumer reliability (consume wrapper) &gt; runs each handler in the tenant context taken from the message key, not from the payload" time="0.0235018">
+        </testcase>
+        <testcase classname="tests/api/events.test.ts" name="notifications, audit log and customer portal &gt; creates one simulated notification per customer-facing event" time="0.0234459">
+        </testcase>
+        <testcase classname="tests/api/events.test.ts" name="notifications, audit log and customer portal &gt; writes the audit log for domain events, readable by the owner only for their business" time="0.0408384">
+        </testcase>
+        <testcase classname="tests/api/events.test.ts" name="notifications, audit log and customer portal &gt; shows the customer their invoices, payments, reminders and notifications, and nothing else" time="0.1499717">
+        </testcase>
+        <testcase classname="tests/api/events.test.ts" name="notifications, audit log and customer portal &gt; isolates customers: another customer&apos;s invoice id is not found" time="0.1607289">
+        </testcase>
+        <testcase classname="tests/api/events.test.ts" name="notifications, audit log and customer portal &gt; keeps the roles apart: owners cannot use the portal, customers cannot use owner APIs" time="0.0854472">
+        </testcase>
+        <testcase classname="tests/api/events.test.ts" name="broker unavailable &gt; ordinary REST operations still succeed; the event is just not published" time="0.1695912">
+        </testcase>
+        <testcase classname="tests/api/events.test.ts" name="broker unavailable &gt; voice commands fail with a clear 503 instead of hanging" time="0.1590592">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/api/realtime.test.ts" timestamp="2026-12-23T00:34:03.597Z" hostname="Hiba-Sharif" tests="4" failures="0" errors="0" skipped="0" time="4.7320181">
+        <testcase classname="tests/api/realtime.test.ts" name="Socket.IO rooms &gt; refuses a connection without a valid token" time="0.0460141">
+        </testcase>
+        <testcase classname="tests/api/realtime.test.ts" name="Socket.IO rooms &gt; sends live command status only to the owner&apos;s own business" time="0.3226871">
+        </testcase>
+        <testcase classname="tests/api/realtime.test.ts" name="Socket.IO rooms &gt; ignores a client that asks to join another business&apos;s room" time="0.6263372">
+        </testcase>
+        <testcase classname="tests/api/realtime.test.ts" name="Socket.IO rooms &gt; pushes business updates to the owner and the notification to the customer, in real time" time="0.5174114">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/api/sales.test.ts" timestamp="2026-12-23T00:34:03.600Z" hostname="Hiba-Sharif" tests="24" failures="0" errors="0" skipped="0" time="3.6699">
+        <testcase classname="tests/api/sales.test.ts" name="invoices &gt; creates an invoice from a free-text item (&quot;Rs 12,000 for the sewing machine&quot;)" time="0.0528704">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="invoices &gt; uses the catalogue price, reduces stock, numbers sequentially" time="0.0807085">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="invoices &gt; refuses a sale larger than the stock, and leaves nothing behind (transaction)" time="0.0997623">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="invoices &gt; asks for a price that is not known (no guessing)" time="0.0141518">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="invoices &gt; invoice numbers are unique per business: another business starts at INV-000001" time="0.1843051">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="invoices &gt; retrieves by id and by number; searches by status and customer" time="0.0643936">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="invoices &gt; lists invoices in ONE database command (no N+1) with the customer joined" time="0.0165874">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="invoices &gt; applies a discount to the customer&apos;s last bill and refuses one larger than the balance" time="0.04277">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="payments &gt; records a partial payment: status becomes partly_paid" time="0.0623071">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="payments &gt; allocates oldest-first across several bills and marks them paid" time="0.0967674">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="payments &gt; refuses paying more than is owed, and paying when nothing is owed" time="0.0901213">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="payments &gt; rejects non-integer and negative amounts" time="0.0148379">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="payments &gt; lists payments" time="0.0130779">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="reminders &gt; sends an in-app reminder for pending dues" time="0.0317229">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="reminders &gt; refuses a reminder when nothing is due" time="0.0168674">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="purchases and expenses &gt; a purchase adds stock and creates unknown products" time="0.1009744">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="purchases and expenses &gt; records an expense in a known category only" time="0.0376778">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="reports (answers come from MongoDB) &gt; daily sales: today&apos;s invoices and payments" time="0.0162054">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="reports (answers come from MongoDB) &gt; pending dues: who still owes money" time="0.0162626">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="reports (answers come from MongoDB) &gt; best customer this month" time="0.015379">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="reports (answers come from MongoDB) &gt; inventory report with low-stock flags and stock value" time="0.0137032">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="reports (answers come from MongoDB) &gt; daily summary combines sales, payments, expenses, purchases, dues and stock" time="0.0199443">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="reports (answers come from MongoDB) &gt; dashboard summary" time="0.0155464">
+        </testcase>
+        <testcase classname="tests/api/sales.test.ts" name="reports (answers come from MongoDB) &gt; a different business sees none of these numbers" time="0.1292518">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/api/security.test.ts" timestamp="2026-12-23T00:34:03.618Z" hostname="Hiba-Sharif" tests="7" failures="0" errors="0" skipped="0" time="2.4369456">
+        <testcase classname="tests/api/security.test.ts" name="security hardening &gt; sends secure headers and hides the framework" time="0.0519347">
+        </testcase>
+        <testcase classname="tests/api/security.test.ts" name="security hardening &gt; CORS allows the web origin and not others" time="0.0197544">
+        </testcase>
+        <testcase classname="tests/api/security.test.ts" name="security hardening &gt; propagates a request id" time="0.0196676">
+        </testcase>
+        <testcase classname="tests/api/security.test.ts" name="security hardening &gt; rejects oversized and malformed JSON bodies" time="0.0462754">
+        </testcase>
+        <testcase classname="tests/api/security.test.ts" name="security hardening &gt; does not accept query-operator injection in JSON fields" time="0.0134028">
+        </testcase>
+        <testcase classname="tests/api/security.test.ts" name="security hardening &gt; API responses are not cacheable and errors have one shape" time="0.020471">
+        </testcase>
+        <testcase classname="tests/api/security.test.ts" name="security hardening &gt; readiness reports dependencies" time="0.0081076">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/api/tenantIsolation.test.ts" timestamp="2026-12-23T00:34:03.623Z" hostname="Hiba-Sharif" tests="10" failures="0" errors="0" skipped="0" time="3.149846">
+        <testcase classname="tests/api/tenantIsolation.test.ts" name="tenant isolation &gt; 1. A cannot list B&apos;s customers" time="0.0225475">
+        </testcase>
+        <testcase classname="tests/api/tenantIsolation.test.ts" name="tenant isolation &gt; 2. A cannot read B&apos;s customer by id (404, not 403, so existence is not leaked)" time="0.0178888">
+        </testcase>
+        <testcase classname="tests/api/tenantIsolation.test.ts" name="tenant isolation &gt; 3. A cannot update B&apos;s customer by id" time="0.0325318">
+        </testcase>
+        <testcase classname="tests/api/tenantIsolation.test.ts" name="tenant isolation &gt; 4. a tenantId supplied in the body, query or a header is ignored" time="0.0439031">
+        </testcase>
+        <testcase classname="tests/api/tenantIsolation.test.ts" name="tenant isolation &gt; 5. a query without tenant context is refused (fail closed)" time="0.0066033">
+        </testcase>
+        <testcase classname="tests/api/tenantIsolation.test.ts" name="tenant isolation &gt; 6. uniqueness is per tenant: A may reuse B&apos;s customer phone, but not its own twice" time="0.0384158">
+        </testcase>
+        <testcase classname="tests/api/tenantIsolation.test.ts" name="tenant isolation &gt; 8. A cannot read B&apos;s invoice by id or number, nor see it in lists or reports" time="0.0929072">
+        </testcase>
+        <testcase classname="tests/api/tenantIsolation.test.ts" name="tenant isolation &gt; 9. A cannot record a payment, reminder or invoice against B&apos;s customer" time="0.0388249">
+        </testcase>
+        <testcase classname="tests/api/tenantIsolation.test.ts" name="tenant isolation &gt; 10. A cannot sell or change stock of B&apos;s product" time="0.1204091">
+        </testcase>
+        <testcase classname="tests/api/tenantIsolation.test.ts" name="tenant isolation &gt; 7. a forged token for B signed with the wrong key is rejected" time="0.0102209">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/api/voice.test.ts" timestamp="2026-12-23T00:34:03.631Z" hostname="Hiba-Sharif" tests="59" failures="0" errors="0" skipped="0" time="12.282858">
+        <testcase classname="tests/api/voice.test.ts" name="questions are answered from MongoDB without confirmation &gt; pending dues" time="0.1559716">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="a sale + payment in one sentence, for a new customer &gt; asks whether to add the unknown customer" time="0.0958778">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="a sale + payment in one sentence, for a new customer &gt; refuses &quot;add new&quot; customer without a valid phone number" time="0.0171603">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="a sale + payment in one sentence, for a new customer &gt; after &quot;add new&quot; with phone, shows the confirmation card and still writes nothing" time="0.0732549">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="a sale + payment in one sentence, for a new customer &gt; executes on confirm: one new customer, an invoice, and the payment, with events" time="0.1903975">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="a sale + payment in one sentence, for a new customer &gt; cannot be confirmed twice" time="0.0270828">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="clarification: missing information is asked for, not guessed &gt; asks for the price, then completes with the answer" time="0.2412549">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="clarification: missing information is asked for, not guessed &gt; asks again for an invalid value" time="0.0760431">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="ambiguous names: the owner chooses &gt; two customers called Bilal -&gt; pick one" time="0.2213206">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="business rules are checked before the confirmation card &gt; paying more than is owed" time="0.1095324">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="business rules are checked before the confirmation card &gt; selling more than is in stock" time="0.129492">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="business rules are checked before the confirmation card &gt; payment for someone who is not a customer" time="0.0864531">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="unrelated, unsupported and invalid AI output never execute &gt; weather" time="0.0888412">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="unrelated, unsupported and invalid AI output never execute &gt; tax" time="0.0876103">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="unrelated, unsupported and invalid AI output never execute &gt; bad type" time="0.0854364">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="unrelated, unsupported and invalid AI output never execute &gt; extra field" time="0.0825606">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="unrelated, unsupported and invalid AI output never execute &gt; string amount" time="0.084305">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="unrelated, unsupported and invalid AI output never execute &gt; garbage" time="0.0830744">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="unrelated, unsupported and invalid AI output never execute &gt; a question plus an unrelated remark: answers the question, notes the rest" time="0.0719871">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="confirmation lifecycle &gt; only one of two simultaneous confirms executes" time="0.1829058">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="confirmation lifecycle &gt; expires: a late confirm is refused and nothing happens" time="0.1492225">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="confirmation lifecycle &gt; cancel; then confirm is refused" time="0.1499926">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="confirmation lifecycle &gt; a new command replaces an unconfirmed one (correction: &quot;no, I meant ...&quot;)" time="0.2191254">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; customer.create" time="0.2440878">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; customer.update" time="0.2003957">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; supplier.create" time="0.2244249">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; product.create" time="0.2607776">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; product.update" time="0.2519214">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; stock.add (existing)" time="0.2211913">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; stock.add (new product)" time="0.2262593">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; stock.reduce" time="0.2423035">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; stock.adjust" time="0.2782954">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; invoice.create (catalogue price)" time="0.2743391">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; invoice.discount" time="0.2913404">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; payment.record" time="0.3373556">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; payment.send" time="0.246036">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; reminder.send" time="0.2852386">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; purchase.record" time="0.3550796">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; expense.record" time="0.3484832">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; customer.search" time="0.1157405">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; supplier.search" time="0.1811203">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; product.search" time="0.1725642">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; invoice.search" time="0.2783474">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; invoice.get (last bill)" time="0.1042761">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; report.daily_sales" time="0.0949567">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; report.pending_dues" time="0.1325173">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; report.best_customer" time="0.0941753">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; report.inventory" time="0.1143622">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="every catalogue action works by voice &gt; report.daily_summary" time="0.1100891">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="audio upload &gt; accepts audio, and deletes the file once interpreted" time="0.1678455">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="audio upload &gt; a recording streamed in delayed chunks (as browsers send it) keeps the business context" time="0.4575548">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="audio upload &gt; low-confidence transcription asks the owner to repeat" time="0.1188744">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="audio upload &gt; rejects non-audio and oversized uploads" time="0.052339">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="audio upload &gt; rejects unknown body fields and empty commands" time="0.0156866">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="failures are clear and safe &gt; AI service down -&gt; command failed with a reason" time="0.1279994">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="failures are clear and safe &gt; message broker down -&gt; 503 for voice, other APIs keep working" time="0.0583872">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="tenant isolation and roles &gt; another business cannot read, confirm, cancel or choose on my command" time="0.3736651">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="tenant isolation and roles &gt; a customer cannot use owner voice commands" time="0.087618">
+        </testcase>
+        <testcase classname="tests/api/voice.test.ts" name="tenant isolation and roles &gt; a name matching another business&apos;s customer is not found" time="0.2668592">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/kafka.test.ts" timestamp="2026-12-23T00:34:03.673Z" hostname="Hiba-Sharif" tests="6" failures="0" errors="0" skipped="0" time="19.1409949">
+        <testcase classname="tests/integration/kafka.test.ts" name="Kafka transport (real broker) &gt; has created every topic, with the configured partitions" time="0.0769699">
+        </testcase>
+        <testcase classname="tests/integration/kafka.test.ts" name="Kafka transport (real broker) &gt; keys every message by tenant id; one tenant always lands on the same partition" time="0.2442256">
+        </testcase>
+        <testcase classname="tests/integration/kafka.test.ts" name="Kafka transport (real broker) &gt; delivers each message to every consumer group, in the tenant context" time="0.9392502">
+        </testcase>
+        <testcase classname="tests/integration/kafka.test.ts" name="Kafka transport (real broker) &gt; ignores a redelivered event (same event id) thanks to the processedEvents check" time="1.6472136">
+        </testcase>
+        <testcase classname="tests/integration/kafka.test.ts" name="Kafka transport (real broker) &gt; retries a poison message, then moves it to awaaz.dlq keyed by the same tenant" time="0.1218886">
+        </testcase>
+        <testcase classname="tests/integration/kafka.test.ts" name="Kafka transport (real broker) &gt; fails fast with KAFKA_UNAVAILABLE when the broker cannot be reached" time="0.7745802">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/catalogue.test.ts" timestamp="2026-12-23T00:34:03.677Z" hostname="Hiba-Sharif" tests="26" failures="0" errors="0" skipped="0" time="1.828113">
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: accepts well-formed actions &gt; a sale and a payment, with normalised values" time="0.0057434">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: accepts well-formed actions &gt; questions are queries; params may be omitted" time="0.0010507">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: accepts well-formed actions &gt; phones are normalised; spoken phone numbers with spaces work" time="0.0015841">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: missing or invalid values become questions, not guesses &gt; missing required fields are listed (including inside items)" time="0.0007292">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: missing or invalid values become questions, not guesses &gt; negative amount -&gt; invalid" time="0.0015348">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: missing or invalid values become questions, not guesses &gt; fractional rupees -&gt; invalid" time="0.0004462">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: missing or invalid values become questions, not guesses &gt; absurd amount -&gt; invalid" time="0.0005348">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: missing or invalid values become questions, not guesses &gt; unknown payment method -&gt; invalid" time="0.0005586">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: missing or invalid values become questions, not guesses &gt; an empty item list is missing" time="0.0004572">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; not an object" time="0.0006068">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; null" time="0.0002206">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; array at top level" time="0.0002752">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; no actions" time="0.0001849">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; extra top-level field" time="0.0001426">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; unknown action type" time="0.0002452">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; prototype key as type" time="0.0002361">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; extra field in action" time="0.0001267">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; unknown param (mongo operator)" time="0.0001355">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; unknown param inside item" time="0.0002873">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; amount as string" time="0.0001343">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; object where a name is expected" time="0.000148">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; params is an array" time="0.0001371">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; too many actions" time="0.0001383">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; raw unparsed model text" time="0.000105">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="validateIntent: rejects anything that is not exactly a catalogue action &gt; a __proto__ key is rejected and does not pollute objects" time="0.0003324">
+        </testcase>
+        <testcase classname="tests/unit/catalogue.test.ts" name="the exported JSON Schema matches the catalogue &gt; has one variant per action type, closed objects, nullable optional values" time="0.0033268">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/tenantPlugin.test.ts" timestamp="2026-12-23T00:34:03.695Z" hostname="Hiba-Sharif" tests="12" failures="0" errors="0" skipped="0" time="2.1124498">
+        <testcase classname="tests/unit/tenantPlugin.test.ts" name="tenantPlugin &gt; stamps tenantId from context on save" time="0.0166094">
+        </testcase>
+        <testcase classname="tests/unit/tenantPlugin.test.ts" name="tenantPlugin &gt; fails closed: query without tenant context is refused" time="0.0102789">
+        </testcase>
+        <testcase classname="tests/unit/tenantPlugin.test.ts" name="tenantPlugin &gt; fails closed: save without tenant context is refused" time="0.0021112">
+        </testcase>
+        <testcase classname="tests/unit/tenantPlugin.test.ts" name="tenantPlugin &gt; only returns the current tenant&apos;s documents" time="0.0139199">
+        </testcase>
+        <testcase classname="tests/unit/tenantPlugin.test.ts" name="tenantPlugin &gt; refuses a filter that names another tenant" time="0.001714">
+        </testcase>
+        <testcase classname="tests/unit/tenantPlugin.test.ts" name="tenantPlugin &gt; cannot update or delete another tenant&apos;s document by id" time="0.0288596">
+        </testcase>
+        <testcase classname="tests/unit/tenantPlugin.test.ts" name="tenantPlugin &gt; refuses moving a document to another tenant" time="0.0014989">
+        </testcase>
+        <testcase classname="tests/unit/tenantPlugin.test.ts" name="tenantPlugin &gt; scopes aggregate pipelines" time="0.0162612">
+        </testcase>
+        <testcase classname="tests/unit/tenantPlugin.test.ts" name="tenantPlugin &gt; stamps insertMany and refuses foreign tenantId in it" time="0.0161585">
+        </testcase>
+        <testcase classname="tests/unit/tenantPlugin.test.ts" name="tenantPlugin &gt; refuses unsafe operations (bulkWrite, estimatedDocumentCount)" time="0.004814">
+        </testcase>
+        <testcase classname="tests/unit/tenantPlugin.test.ts" name="tenantPlugin &gt; enforces per-tenant uniqueness" time="0.0180404">
+        </testcase>
+        <testcase classname="tests/unit/tenantPlugin.test.ts" name="tenantPlugin &gt; customer scope requires a customer login" time="0.001542">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/text.test.ts" timestamp="2026-12-23T00:34:03.704Z" hostname="Hiba-Sharif" tests="12" failures="0" errors="0" skipped="0" time="1.8276143">
+        <testcase classname="tests/unit/text.test.ts" name="normalizePhone &gt; 03001234567 -&gt; +923001234567" time="0.0034132">
+        </testcase>
+        <testcase classname="tests/unit/text.test.ts" name="normalizePhone &gt; 0300-1234567 -&gt; +923001234567" time="0.0004991">
+        </testcase>
+        <testcase classname="tests/unit/text.test.ts" name="normalizePhone &gt; +92 300 1234567 -&gt; +923001234567" time="0.0003161">
+        </testcase>
+        <testcase classname="tests/unit/text.test.ts" name="normalizePhone &gt; 923001234567 -&gt; +923001234567" time="0.0003652">
+        </testcase>
+        <testcase classname="tests/unit/text.test.ts" name="normalizePhone &gt; rejects 12345" time="0.0005281">
+        </testcase>
+        <testcase classname="tests/unit/text.test.ts" name="normalizePhone &gt; rejects 04212345678" time="0.0002831">
+        </testcase>
+        <testcase classname="tests/unit/text.test.ts" name="normalizePhone &gt; rejects +14155550100" time="0.0002028">
+        </testcase>
+        <testcase classname="tests/unit/text.test.ts" name="normalizePhone &gt; rejects " time="0.0002425">
+        </testcase>
+        <testcase classname="tests/unit/text.test.ts" name="normalizePhone &gt; rejects 0300123456" time="0.0003156">
+        </testcase>
+        <testcase classname="tests/unit/text.test.ts" name="normalizeName &gt; drops honorifics and punctuation" time="0.0009459">
+        </testcase>
+        <testcase classname="tests/unit/text.test.ts" name="phone masking in logs &gt; masks" time="0.0003805">
+        </testcase>
+        <testcase classname="tests/unit/text.test.ts" name="phone masking in logs &gt; scrubs phones inside strings" time="0.00079">
+        </testcase>
+    </testsuite>
+</testsuites>

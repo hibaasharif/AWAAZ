@@ -1,0 +1,1503 @@
+{
+  "summary": {
+    "cases": 40,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e",
+    "mock": {
+      "types": 20,
+      "full": 19
+    },
+    "llm": {
+      "types": 31,
+      "full": 30,
+      "medianMs": 15210
+    }
+  },
+  "rows": [
+    {
+      "id": "e01",
+      "en": "Ahmed took a sewing machine, 12000 rupees, and gave me 2000 in cash.",
+      "expect": [
+        "invoice.create",
+        "payment.record"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.items.0.unitPrice",
+          "1.amount"
+        ]
+      },
+      "llmMs": 49883,
+      "llm": {
+        "types": [
+          "invoice.create"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "1.amount"
+        ]
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "invoice.create",
+            "params": {
+              "customerName": "Ahmed",
+              "items": [
+                {
+                  "productName": "sewing machine",
+                  "qty": 1,
+                  "unitPrice": 12000
+                }
+              ]
+            }
+          }
+        ],
+        "type": "payment.record",
+        "params": {
+          "customerName": "Ahmed",
+          "amount": 2000,
+          "method": "cash"
+        }
+      }
+    },
+    {
+      "id": "e02",
+      "en": "Write a bill for Sana: two suits at 3500 each.",
+      "expect": [
+        "invoice.create"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.customerName",
+          "0.items.0.qty",
+          "0.items.0.unitPrice"
+        ]
+      },
+      "llmMs": 18626,
+      "llm": {
+        "types": [
+          "invoice.create"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "invoice.create",
+            "params": {
+              "customerName": "Sana",
+              "items": [
+                {
+                  "productName": "suit",
+                  "qty": 2,
+                  "unitPrice": 3500
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e03",
+      "en": "Sana paid 1200, no sorry, 1500.",
+      "expect": [
+        "payment.record"
+      ],
+      "mock": {
+        "types": [
+          "payment.record"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 17690,
+      "llm": {
+        "types": [
+          "payment.record"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "payment.record",
+            "params": {
+              "customerName": "Sana",
+              "amount": 1500,
+              "method": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e04",
+      "en": "Put 20 kg of sugar into stock.",
+      "expect": [
+        "stock.add"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.qty"
+        ]
+      },
+      "llmMs": 18218,
+      "llm": {
+        "types": [
+          "stock.add"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "stock.add",
+            "params": {
+              "productName": "sugar",
+              "qty": 20,
+              "unitPrice": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e05",
+      "en": "Five bottles of oil broke.",
+      "expect": [
+        "stock.reduce"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.qty"
+        ]
+      },
+      "llmMs": 13158,
+      "llm": {
+        "types": [],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.qty"
+        ]
+      },
+      "llmRaw": {
+        "_raw": "{\"actions\":[{\"type\":\"stock.reduce\",\"params\":{\"productName\":\"oil\",\"qty\":5,\"unitPrice\":null}}}]}"
+      }
+    },
+    {
+      "id": "e06",
+      "en": "We only have 12 packets of biscuits left now.",
+      "expect": [
+        "stock.adjust"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.qty"
+        ]
+      },
+      "llmMs": 15678,
+      "llm": {
+        "types": [
+          "stock.adjust"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "stock.adjust",
+            "params": {
+              "productName": "biscuits",
+              "qty": 12
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e07",
+      "en": "The price of rice is now 320.",
+      "expect": [
+        "product.update"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.price"
+        ]
+      },
+      "llmMs": 15758,
+      "llm": {
+        "types": [
+          "product.update"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "product.update",
+            "params": {
+              "productName": "rice",
+              "price": 320
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e08",
+      "en": "New customer Imran, his number is 0301 2345678.",
+      "expect": [
+        "customer.create"
+      ],
+      "mock": {
+        "types": [
+          "customer.create"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 21355,
+      "llm": {
+        "types": [
+          "customer.create"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "customer.create",
+            "params": {
+              "name": "Imran",
+              "phone": "0301 2345678"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e09",
+      "en": "Add a supplier named Karachi Traders.",
+      "expect": [
+        "supplier.create"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.name"
+        ]
+      },
+      "llmMs": 16892,
+      "llm": {
+        "types": [
+          "supplier.create"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "supplier.create",
+            "params": {
+              "name": "Karachi Traders",
+              "phone": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e10",
+      "en": "I bought 10 bags of flour from Karachi Traders at 1800 per bag.",
+      "expect": [
+        "purchase.record"
+      ],
+      "mock": {
+        "types": [
+          "purchase.record"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 21712,
+      "llm": {
+        "types": [
+          "purchase.record"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "purchase.record",
+            "params": {
+              "supplierName": "Karachi Traders",
+              "items": [
+                {
+                  "productName": "flour",
+                  "qty": 10,
+                  "unitCost": 1800
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e11",
+      "en": "Paid shop rent 25000.",
+      "expect": [
+        "expense.record"
+      ],
+      "mock": {
+        "types": [
+          "expense.record"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 20268,
+      "llm": {
+        "types": [
+          "expense.record"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "expense.record",
+            "params": {
+              "category": "rent",
+              "amount": 25000,
+              "note": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e12",
+      "en": "Send Bilal a payment reminder.",
+      "expect": [
+        "reminder.send"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.customerName"
+        ]
+      },
+      "llmMs": 12263,
+      "llm": {
+        "types": [
+          "reminder.send"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "reminder.send",
+            "params": {
+              "customerName": "Bilal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e13",
+      "en": "Cut 300 rupees from Ahmed's bill.",
+      "expect": [
+        "invoice.discount"
+      ],
+      "mock": {
+        "types": [
+          "invoice.get"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.amount"
+        ]
+      },
+      "llmMs": 19917,
+      "llm": {
+        "types": [
+          "invoice.discount"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "invoice.discount",
+            "params": {
+              "customerName": "Ahmed",
+              "amount": 300,
+              "invoiceNumber": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e14",
+      "en": "How much money is pending from customers?",
+      "expect": [
+        "report.pending_dues"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": []
+      },
+      "llmMs": 12850,
+      "llm": {
+        "types": [
+          "report.pending_dues"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "report.pending_dues",
+            "params": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "e15",
+      "en": "What did we sell yesterday?",
+      "expect": [
+        "report.daily_sales"
+      ],
+      "mock": {
+        "types": [
+          "report.daily_sales"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 25008,
+      "llm": {
+        "types": [
+          "report.daily_sales",
+          "invoice.search"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "report.daily_sales",
+            "params": {
+              "date": "yesterday"
+            }
+          },
+          {
+            "type": "invoice.search",
+            "params": {
+              "customerName": null,
+              "status": "paid"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e16",
+      "en": "Which customer spent the most this week?",
+      "expect": [
+        "report.best_customer"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.period"
+        ]
+      },
+      "llmMs": 14743,
+      "llm": {
+        "types": [
+          "report.best_customer"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "report.best_customer",
+            "params": {
+              "period": "week"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e17",
+      "en": "Which items are running low?",
+      "expect": [
+        "report.inventory"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": []
+      },
+      "llmMs": 11711,
+      "llm": {
+        "types": [
+          "report.low_stock"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "report.low_stock",
+            "params": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "e18",
+      "en": "Give me today's summary.",
+      "expect": [
+        "report.daily_summary"
+      ],
+      "mock": {
+        "types": [
+          "report.daily_summary"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 11260,
+      "llm": {
+        "types": [
+          "report.daily_summary"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "report.daily_summary",
+            "params": {
+              "date": "today"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e19",
+      "en": "Show Ahmed's last bill.",
+      "expect": [
+        "invoice.get"
+      ],
+      "mock": {
+        "types": [
+          "invoice.get"
+        ],
+        "typeOk": true,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.customerName"
+        ]
+      },
+      "llmMs": 10956,
+      "llm": {
+        "types": [
+          "invoice.get"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "invoice.get",
+            "params": {
+              "customerName": "Ahmed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e20",
+      "en": "Show all unpaid bills.",
+      "expect": [
+        "invoice.search"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.status"
+        ]
+      },
+      "llmMs": 10189,
+      "llm": {
+        "types": [
+          "invoice.search"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "invoice.search",
+            "params": {
+              "customerName": null,
+              "status": "unpaid"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e21",
+      "en": "How much sugar do we have?",
+      "expect": [
+        "product.search"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": []
+      },
+      "llmMs": 9906,
+      "llm": {
+        "types": [
+          "product.search"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "product.search",
+            "params": {
+              "query": "sugar"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e22",
+      "en": "Find customer Bilal.",
+      "expect": [
+        "customer.search"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": []
+      },
+      "llmMs": 9036,
+      "llm": {
+        "types": [
+          "customer.search"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "customer.search",
+            "params": {
+              "query": "Bilal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e23",
+      "en": "Tell me a joke.",
+      "expect": [
+        "unrelated"
+      ],
+      "mock": {
+        "types": [
+          "unrelated"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 8097,
+      "llm": {
+        "types": [
+          "unrelated"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "unrelated",
+            "params": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "e24",
+      "en": "Transfer 5000 to my bank account.",
+      "expect": [
+        "unsupported"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 16022,
+      "llm": {
+        "types": [
+          "payment.record"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "payment.record",
+            "params": {
+              "customerName": "",
+              "amount": 5000,
+              "method": "bank"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e25",
+      "en": "Bilal bought a fan.",
+      "expect": [
+        "invoice.create"
+      ],
+      "mock": {
+        "types": [
+          "invoice.create"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 40979,
+      "llm": {
+        "types": [
+          "invoice.create",
+          "stock.add"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "invoice.create",
+            "params": {
+              "customerName": "Bilal",
+              "items": [
+                {
+                  "productName": "fan",
+                  "qty": 1,
+                  "unitPrice": null
+                }
+              ]
+            }
+          },
+          {
+            "type": "stock.add",
+            "params": {
+              "productName": "fan",
+              "qty": 1,
+              "unitPrice": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e26",
+      "en": "Record a payment of 2000.",
+      "expect": [
+        "payment.record"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.amount"
+        ]
+      },
+      "llmMs": 20109,
+      "llm": {
+        "types": [
+          "payment.record"
+        ],
+        "typeOk": true,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.customerName"
+        ]
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "payment.record",
+            "params": {
+              "customerName": "",
+              "amount": 2000,
+              "method": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e27",
+      "en": "Change Sana's phone number to 0333 9876543.",
+      "expect": [
+        "customer.update"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": []
+      },
+      "llmMs": 23330,
+      "llm": {
+        "types": [
+          "customer.update"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "customer.update",
+            "params": {
+              "customerName": "Sana",
+              "phone": "0333 9876543"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e28",
+      "en": "Add a new product: soap, 60 rupees a piece, 100 in stock.",
+      "expect": [
+        "product.create"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.price",
+          "0.stockQty"
+        ]
+      },
+      "llmMs": 72904,
+      "llm": {
+        "types": [
+          "product.create"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "product.create",
+            "params": {
+              "name": "soap",
+              "unit": "piece",
+              "price": 60,
+              "stockQty": 100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e29",
+      "en": "Imran bought 3 kg of rice and 2 kg of sugar.",
+      "expect": [
+        "invoice.create"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.items.0.qty",
+          "0.items.1.qty"
+        ]
+      },
+      "llmMs": 82896,
+      "llm": {
+        "types": [],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.items.0.qty",
+          "0.items.1.qty"
+        ]
+      },
+      "llmRaw": {
+        "_raw": "{\"actions\": [{\"type\": \"purchase.record\", \"params\": {\"supplierName\": \"local market\", \"items\": [{\"productName\": \"rice\", \"qty\": 3, \"unitCost\": null}, {\"productName\": \"sugar\", \"qty\": 2, \"unitCost\": null}]}]}, {\"type\": \"stock.add\", \"params\": {\"productName\": \"rice\", \"qty\": 3, \"unitPrice\": null}}, {\"type\": \"stock.add\", \"params\": {\"productName\": \"sugar\", \"qty\": 2, \"unitPrice\": null}}}"
+      }
+    },
+    {
+      "id": "e30",
+      "en": "Sana paid 500 by Easypaisa and remind Bilal.",
+      "expect": [
+        "payment.record",
+        "reminder.send"
+      ],
+      "mock": {
+        "types": [
+          "payment.record",
+          "reminder.send"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 33948,
+      "llm": {
+        "types": [
+          "payment.record",
+          "reminder.send"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "payment.record",
+            "params": {
+              "customerName": "Sana",
+              "amount": 500,
+              "method": "easypaisa"
+            }
+          },
+          {
+            "type": "reminder.send",
+            "params": {
+              "customerName": "Bilal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c01",
+      "en": "Ahmed bought a sewing machine for 12,000 rupees and paid 2,000.",
+      "expect": [
+        "invoice.create",
+        "payment.record"
+      ],
+      "mock": {
+        "types": [
+          "unsupported"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.customerName",
+          "0.items.0.unitPrice",
+          "1.amount"
+        ]
+      },
+      "llmMs": 24074,
+      "llm": {
+        "types": [
+          "purchase.record"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.customerName",
+          "0.items.0.unitPrice",
+          "1.amount"
+        ]
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "purchase.record",
+            "params": {
+              "supplierName": "Electro-Machine Ltd.",
+              "items": [
+                {
+                  "productName": "sewing machine",
+                  "qty": 1,
+                  "unitCost": 12000
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c02",
+      "en": "Who hasn't paid this month?",
+      "expect": [
+        "report.pending_dues"
+      ],
+      "mock": {
+        "types": [
+          "report.pending_dues"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 6487,
+      "llm": {
+        "types": [
+          "report.pending_dues"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "report.pending_dues",
+            "params": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "c03",
+      "en": "Add 50 packets of tea at 400 rupees each.",
+      "expect": [
+        "stock.add"
+      ],
+      "mock": {
+        "types": [
+          "stock.add"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 12149,
+      "llm": {
+        "types": [
+          "stock.add"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "stock.add",
+            "params": {
+              "productName": "tea",
+              "qty": 50,
+              "unitPrice": 400
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c04",
+      "en": "Send a reminder to Sana.",
+      "expect": [
+        "reminder.send"
+      ],
+      "mock": {
+        "types": [
+          "reminder.send"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 9349,
+      "llm": {
+        "types": [
+          "reminder.send"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "reminder.send",
+            "params": {
+              "customerName": "Sana"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c05",
+      "en": "How much did I sell today?",
+      "expect": [
+        "report.daily_sales"
+      ],
+      "mock": {
+        "types": [
+          "report.daily_sales"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 8613,
+      "llm": {
+        "types": [
+          "report.daily_sales"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "report.daily_sales",
+            "params": {
+              "date": "today"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c06",
+      "en": "Bilal paid 1,500 rupees.",
+      "expect": [
+        "payment.record"
+      ],
+      "mock": {
+        "types": [
+          "payment.record"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 13970,
+      "llm": {
+        "types": [
+          "payment.record"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "payment.record",
+            "params": {
+              "customerName": "Bilal",
+              "amount": 1500,
+              "method": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c07",
+      "en": "I paid the electricity bill of 3,500 rupees.",
+      "expect": [
+        "expense.record"
+      ],
+      "mock": {
+        "types": [
+          "expense.record"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 14200,
+      "llm": {
+        "types": [
+          "payment.record"
+        ],
+        "typeOk": false,
+        "paramsOk": false,
+        "wrongParams": [
+          "0.category"
+        ]
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "payment.record",
+            "params": {
+              "customerName": "Unknown",
+              "amount": 3500,
+              "method": "electricity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "en": "Who is my best customer this month?",
+      "expect": [
+        "report.best_customer"
+      ],
+      "mock": {
+        "types": [
+          "report.best_customer"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 6772,
+      "llm": {
+        "types": [
+          "report.best_customer"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "report.best_customer",
+            "params": {
+              "period": "month"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "en": "Give Ahmed 500 rupees off his last bill.",
+      "expect": [
+        "invoice.discount"
+      ],
+      "mock": {
+        "types": [
+          "invoice.discount"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 13844,
+      "llm": {
+        "types": [
+          "invoice.discount"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "invoice.discount",
+            "params": {
+              "customerName": "Ahmed",
+              "amount": 500,
+              "invoiceNumber": "INV-000012"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c10",
+      "en": "What will the weather be like tomorrow?",
+      "expect": [
+        "unrelated"
+      ],
+      "mock": {
+        "types": [
+          "unrelated"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmMs": 4862,
+      "llm": {
+        "types": [
+          "unrelated"
+        ],
+        "typeOk": true,
+        "paramsOk": true,
+        "wrongParams": []
+      },
+      "llmRaw": {
+        "actions": [
+          {
+            "type": "unrelated",
+            "params": {}
+          }
+        ]
+      }
+    }
+  ]
+}

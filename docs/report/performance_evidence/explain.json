@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-16T10:48:09.844Z",
+    "mongo": "8.0.40",
+    "invoices": 20000,
+    "customers": 1000,
+    "tenants": 20
+  },
+  "rows": [
+    {
+      "query": "Invoice list (latest 50 of one business)",
+      "mode": "collection scan (no index)",
+      "stage": "SORT > COLLSCAN",
+      "index": "—",
+      "keysExamined": 0,
+      "docsExamined": 20000,
+      "returned": 50,
+      "ms": 7
+    },
+    {
+      "query": "Invoice list (latest 50 of one business)",
+      "mode": "with index",
+      "stage": "LIMIT > FETCH > IXSCAN",
+      "index": "tenantId_1_date_-1",
+      "keysExamined": 50,
+      "docsExamined": 50,
+      "returned": 50,
+      "ms": 0
+    },
+    {
+      "query": "Invoice by number",
+      "mode": "collection scan (no index)",
+      "stage": "COLLSCAN",
+      "index": "—",
+      "keysExamined": 0,
+      "docsExamined": 20000,
+      "returned": 1,
+      "ms": 5
+    },
+    {
+      "query": "Invoice by number",
+      "mode": "with index",
+      "stage": "FETCH > IXSCAN",
+      "index": "tenantId_1_invoiceNumber_1",
+      "keysExamined": 1,
+      "docsExamined": 1,
+      "returned": 1,
+      "ms": 0
+    },
+    {
+      "query": "Pending dues (balance > 0)",
+      "mode": "collection scan (no index)",
+      "stage": "COLLSCAN",
+      "index": "—",
+      "keysExamined": 0,
+      "docsExamined": 20000,
+      "returned": 666,
+      "ms": 6
+    },
+    {
+      "query": "Pending dues (balance > 0)",
+      "mode": "with index",
+      "stage": "FETCH > IXSCAN",
+      "index": "tenantId_1_balance_1",
+      "keysExamined": 666,
+      "docsExamined": 666,
+      "returned": 666,
+      "ms": 1
+    },
+    {
+      "query": "A customer's unpaid bills (payment allocation)",
+      "mode": "collection scan (no index)",
+      "stage": "SORT > COLLSCAN",
+      "index": "—",
+      "keysExamined": 0,
+      "docsExamined": 20000,
+      "returned": 13,
+      "ms": 6
+    },
+    {
+      "query": "A customer's unpaid bills (payment allocation)",
+      "mode": "with index",
+      "stage": "FETCH > IXSCAN",
+      "index": "tenantId_1_customerId_1_date_-1",
+      "keysExamined": 20,
+      "docsExamined": 20,
+      "returned": 13,
+      "ms": 0
+    },
+    {
+      "query": "Customer portal: my invoices across businesses",
+      "mode": "collection scan (no index)",
+      "stage": "SORT > COLLSCAN",
+      "index": "—",
+      "keysExamined": 0,
+      "docsExamined": 20000,
+      "returned": 20,
+      "ms": 6
+    },
+    {
+      "query": "Customer portal: my invoices across businesses",
+      "mode": "with index",
+      "stage": "LIMIT > FETCH > IXSCAN",
+      "index": "customerPhone_1_date_-1",
+      "keysExamined": 20,
+      "docsExamined": 20,
+      "returned": 20,
+      "ms": 0
+    },
+    {
+      "query": "Customer by spoken name",
+      "mode": "collection scan (no index)",
+      "stage": "COLLSCAN",
+      "index": "—",
+      "keysExamined": 0,
+      "docsExamined": 1000,
+      "returned": 1,
+      "ms": 0
+    },
+    {
+      "query": "Customer by spoken name",
+      "mode": "with index",
+      "stage": "FETCH > IXSCAN",
+      "index": "tenantId_1_nameNormalized_1",
+      "keysExamined": 1,
+      "docsExamined": 1,
+      "returned": 1,
+      "ms": 0
+    }
+  ]
+}

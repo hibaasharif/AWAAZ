@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+
+/* Awaaz Business — High-Contrast WhatsApp Business Teal & Emerald Theme
+   Designed specifically for non-technical shopkeepers in Pakistan:
+   - Ultra-crisp, dark, legible Noto Naskh Arabic weights (500/600/700)
+   - Authentic WhatsApp Business Teal-Green header & mic identity
+   - Warm calm chat-like background (#EFEAE2) with crisp white bordered cards
+   - WCAG AAA/AA+ dark ink colors for effortless readability in sunlight & mobile */
+@theme {
+  --color-canvas: #efeae2;
+  --color-frame: #e3ded4;
+  --color-surface: #ffffff;
+  --color-muted: #f7f8f6;
+  --color-line: #cfd7da;
+
+  --color-ink: #111b21;
+  --color-ink-2: #24333a;
+  --color-ink-3: #465a63;
+
+  --color-pine: #075e54;
+  --color-pine-2: #064c44;
+  --color-accent: #00a884;
+  --color-accent-dark: #007d63;
+  --color-accent-soft: #d9fdd3;
+  --color-accent-tint: #e8f8f3;
+
+  --color-success: #007a5a;
+  --color-success-soft: #d9fdd3;
+  --color-warning: #92400e;
+  --color-warning-soft: #fef3c7;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+
+  --radius-panel: 24px;
+  --radius-card: 20px;
+
+  --shadow-card: 0 2px 6px rgb(17 27 33 / 0.06), 0 1px 2px rgb(17 27 33 / 0.05);
+  --shadow-card-hover: 0 8px 24px rgb(7 94 84 / 0.14);
+  --shadow-mic: 0 14px 32px rgb(0 168 132 / 0.45), 0 4px 12px rgb(7 94 84 / 0.30);
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-naskh: 'Noto Naskh Arabic', 'Inter Variable', system-ui, serif;
+  --font-nastaliq: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+}
+
+html, body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  overflow-x: clip;
+  max-width: 100%;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Crisp, bold, dark regional script typography (Urdu, Punjabi, Pashto, Balochi, Sindhi, Saraiki) */
+[dir='rtl'] {
+  font-family: var(--font-naskh);
+  font-weight: 500;
+  line-height: 1.72;
+  color: var(--color-ink);
+}
+[dir='rtl'] .heading-script {
+  font-family: var(--font-naskh);
+  font-weight: 700;
+  line-height: 1.48;
+  letter-spacing: 0;
+}
+[dir='rtl'] .font-normal { font-weight: 500; }
+[dir='rtl'] .font-medium { font-weight: 600; }
+[dir='rtl'] .font-semibold { font-weight: 700; }
+
+/* Clear readable tabular numbers for PKR amounts & phone numbers */
+.num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Authentic WhatsApp Business Teal-Green gradients */
+.hero-voice {
+  background-color: #075e54;
+  background-image: radial-gradient(120% 100% at 88% 8%, #0e7c6d 0%, #075e54 55%, #05443c 100%);
+}
+.hero-mint {
+  background-color: #00a884;
+  background-image: linear-gradient(135deg, #008a6c 0%, #00a884 55%, #16c79a 100%);
+}
+/* Use a pseudo-element overlay so .surface-grid NEVER overrides .hero-voice or .bg-pine backgrounds! */
+.surface-grid {
+  position: relative;
+  overflow: hidden;
+}
+.surface-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.surface-grid > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle WhatsApp-inspired soft pattern for the voice dashboard canvas */
+.wa-canvas {
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(rgb(7 94 84 / 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Pending/loading shimmer stripe */
+.hatch {
+  background-image: repeating-linear-gradient(-45deg, rgb(0 168 132 / 0.25) 0 6px, rgb(0 168 132 / 0.09) 6px 14px);
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.65; }
+  100% { transform: scale(1.72); opacity: 0; }
+}
+.pulse-ring { animation: pulse-ring 1.5s ease-out infinite; }
+
+@keyframes wave-bar {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+.wave-bar {
+  transform-origin: center;
+  animation: wave-bar 0.85s ease-in-out infinite;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up { animation: slide-up 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring, .wave-bar, .animate-slide-up, .animate-spin, .animate-pulse {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(7 94 84 / 0.24); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(7 94 84 / 0.4); }
+
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+
+@media print {
+  aside, nav, header, .no-print { display: none !important; }
+  body, html { background: #fff !important; }
+}

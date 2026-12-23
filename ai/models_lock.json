@@ -1,0 +1,78 @@
+{
+  "facebook/mms-1b-all": {
+    "revision": "3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
+    "license": "cc-by-nc-4.0",
+    "files": [
+      "config.json",
+      "preprocessor_config.json",
+      "tokenizer_config.json",
+      "special_tokens_map.json",
+      "vocab.json",
+      "model.safetensors",
+      "adapter.urd-script_arabic.safetensors",
+      "adapter.pan.safetensors",
+      "adapter.pus.safetensors",
+      "adapter.bcc-script_arabic.safetensors",
+      "adapter.snd.safetensors"
+    ],
+    "path": "D:\\Awaaz\\.cache\\huggingface\\hub\\models--facebook--mms-1b-all\\snapshots\\3d33597edbdaaba14a8e858e2c8caa76e3cec0cd"
+  },
+  "facebook/nllb-200-distilled-600M": {
+    "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+    "license": "cc-by-nc-4.0",
+    "files": [
+      "config.json",
+      "generation_config.json",
+      "pytorch_model.bin",
+      "sentencepiece.bpe.model",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ],
+    "path": "D:\\Awaaz\\.cache\\huggingface\\hub\\models--facebook--nllb-200-distilled-600M\\snapshots\\f8d333a098d19b4fd9a8b18f94170487ad3f821d"
+  },
+  "shehzadkhalid04/balochi-english-v2": {
+    "revision": "745b720889c71814c0c20aa8e2f0618875d1a308",
+    "license": "apache-2.0",
+    "files": [
+      "config.json",
+      "generation_config.json",
+      "model.safetensors",
+      "source.spm",
+      "target.spm",
+      "tokenizer_config.json",
+      "vocab.json"
+    ],
+    "path": "D:\\Awaaz\\.cache\\huggingface\\hub\\models--shehzadkhalid04--balochi-english-v2\\snapshots\\745b720889c71814c0c20aa8e2f0618875d1a308"
+  },
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "license": "apache-2.0",
+    "files": [
+      "config.json",
+      "generation_config.json",
+      "model.safetensors",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json",
+      "merges.txt",
+      "LICENSE"
+    ],
+    "path": "D:\\Awaaz\\.cache\\huggingface\\hub\\models--Qwen--Qwen2.5-1.5B-Instruct\\snapshots\\989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "Qwen/Qwen2.5-0.5B-Instruct": {
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "license": "apache-2.0",
+    "files": [
+      "config.json",
+      "generation_config.json",
+      "model.safetensors",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json",
+      "merges.txt",
+      "LICENSE"
+    ],
+    "path": "D:\\Awaaz\\.cache\\huggingface\\hub\\models--Qwen--Qwen2.5-0.5B-Instruct\\snapshots\\7ae557604adf67be50417f59c2c2f167def9a775"
+  }
+}

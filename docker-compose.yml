@@ -1,0 +1,111 @@
+# Awaaz Business — one-command start: `docker compose up -d`
+# Infrastructure (MongoDB replica set, Redis, Kafka) plus the application: api (REST + Socket.IO + Kafka
+# consumers, i.e. the API and its workers), ai (FastAPI; mock engine by default), web (Next.js).
+# Secrets come from .env (copy .env.example). Open http://localhost:3000. OTPs: `docker compose logs -f api`.
+name: awaaz
+
+services:
+  mongo:
+    image: mongo:8.0
+    # Single-node replica set: needed for multi-document transactions (executor) .
+    command: ["--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    ports: ["127.0.0.1:${MONGO_HOST_PORT:-27018}:27017"]
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      # Initiates the replica set on first start, then reports healthy once it is primary.
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status().ok } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27017'}]}).ok }"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
+    ports: ["127.0.0.1:6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  kafka:
+    image: apache/kafka:3.9.1
+    # KRaft mode (no ZooKeeper). Two listeners: kafka:9092 for containers, localhost:29092 for processes on the host.
+    ports: ["127.0.0.1:29092:29092"]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: INTERNAL://:9092,EXTERNAL://:29092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"   # topics are created explicitly by the API on start-up
+      KAFKA_HEAP_OPTS: "-Xmx512m -Xms256m"
+    volumes: [kafka-data:/var/lib/kafka/data]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  ai:
+    build:
+      context: ./ai
+      args: { AI_ENGINE: "${AI_ENGINE:-mock}" }
+    environment:
+      AI_ENGINE: "${AI_ENGINE:-mock}"
+      AI_SERVICE_TOKEN: "${AI_SERVICE_TOKEN}"
+      GROQ_API_KEY: "${GROQ_API_KEY:-}"            # AI_ENGINE=groq only
+      GROQ_STT_MODEL: "${GROQ_STT_MODEL:-whisper-large-v3}"
+      GROQ_LLM_MODEL: "${GROQ_LLM_MODEL:-openai/gpt-oss-120b}"            # intent
+      GROQ_TRANSLATE_MODEL: "${GROQ_TRANSLATE_MODEL:-openai/gpt-oss-20b}"
+      GROQ_INTENT_FALLBACK: "${GROQ_INTENT_FALLBACK:-openai/gpt-oss-20b}"
+      AI_INTENT_SCHEMA: /srv/contracts/intent.schema.json
+    volumes:
+      - ./shared:/srv/contracts:ro
+      - "${HF_CACHE:-./.cache/huggingface}:/models:ro"     # model weights (real engine only), read-only
+    ports: ["127.0.0.1:8000:8000"]
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    env_file: .env
+    environment:
+      NODE_ENV: production             # OTP "SMS" is simulated: codes are printed to `docker compose logs api`
+      MONGO_URL: mongodb://mongo:27017/awaaz?directConnection=true
+      REDIS_URL: redis://redis:6379
+      KAFKA_BROKERS: kafka:9092
+      AI_SERVICE_URL: "${DOCKER_AI_URL:-http://ai:8000}"   # real speech: http://host.docker.internal:8100 (AI on Windows, see README)
+      CORS_ORIGINS: http://localhost:3000
+      AUDIO_DIR: /srv/data/audio
+      RATE_LIMIT_PER_MIN: "${RATE_LIMIT_PER_MIN:-300}"
+    ports: ["127.0.0.1:4000:4000"]
+    depends_on:
+      mongo: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      kafka: { condition: service_healthy }
+      ai: { condition: service_started }
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      args: { NEXT_PUBLIC_API_URL: "http://localhost:4000" }
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
+  kafka-data:

@@ -1,0 +1,98 @@
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+ RUN  v5.1.2 D:/Awaaz/apps/api
+ ✓ tests/api/sales.test.ts > invoices > creates an invoice from a free-text item ("Rs 12,000 for the sewing machine") 17ms
+ ✓ tests/api/sales.test.ts > invoices > uses the catalogue price, reduces stock, numbers sequentially 23ms
+ ✓ tests/api/sales.test.ts > invoices > refuses a sale larger than the stock, and leaves nothing behind (transaction) 35ms
+ ✓ tests/api/sales.test.ts > invoices > asks for a price that is not known (no guessing) 5ms
+ ✓ tests/api/sales.test.ts > invoices > invoice numbers are unique per business: another business starts at INV-000001 65ms
+ ✓ tests/api/sales.test.ts > invoices > retrieves by id and by number; searches by status and customer 25ms
+ ✓ tests/api/sales.test.ts > invoices > lists invoices in ONE database command (no N+1) with the customer joined 6ms
+ ✓ tests/api/sales.test.ts > invoices > applies a discount to the customer's last bill and refuses one larger than the balance 15ms
+ ✓ tests/api/sales.test.ts > payments > records a partial payment: status becomes partly_paid 19ms
+ ✓ tests/api/sales.test.ts > payments > allocates oldest-first across several bills and marks them paid 35ms
+ ✓ tests/api/sales.test.ts > payments > refuses paying more than is owed, and paying when nothing is owed 31ms
+ ✓ tests/api/sales.test.ts > payments > rejects non-integer and negative amounts 6ms
+ ✓ tests/api/sales.test.ts > payments > lists payments 5ms
+ ✓ tests/api/sales.test.ts > reminders > sends an in-app reminder for pending dues 11ms
+ ✓ tests/api/sales.test.ts > reminders > refuses a reminder when nothing is due 6ms
+ ✓ tests/api/sales.test.ts > purchases and expenses > a purchase adds stock and creates unknown products 37ms
+ ✓ tests/api/sales.test.ts > purchases and expenses > records an expense in a known category only 14ms
+ ✓ tests/api/sales.test.ts > reports (answers come from MongoDB) > daily sales: today's invoices and payments 7ms
+ ✓ tests/api/sales.test.ts > reports (answers come from MongoDB) > pending dues: who still owes money 7ms
+ ✓ tests/api/sales.test.ts > reports (answers come from MongoDB) > best customer this month 6ms
+ ✓ tests/api/sales.test.ts > reports (answers come from MongoDB) > inventory report with low-stock flags and stock value 5ms
+ ✓ tests/api/sales.test.ts > reports (answers come from MongoDB) > daily summary combines sales, payments, expenses, purchases, dues and stock 8ms
+ ✓ tests/api/sales.test.ts > reports (answers come from MongoDB) > dashboard summary 6ms
+ ✓ tests/api/sales.test.ts > reports (answers come from MongoDB) > a different business sees none of these numbers 44ms
+ ✓ tests/api/auth.test.ts > OTP login > rejects an invalid phone number 23ms
+ ✓ tests/api/auth.test.ts > OTP login > issues a 6-digit code that is stored only as a hash 15ms
+ ✓ tests/api/auth.test.ts > OTP login > first owner login creates a new business; second login reuses it 63ms
+ ✓ tests/api/auth.test.ts > OTP login > a wrong code counts an attempt; the code locks after 5 wrong attempts 55ms
+ ✓ tests/api/auth.test.ts > OTP login > an expired code is rejected 14ms
+ ✓ tests/api/auth.test.ts > OTP login > a code can be used only once 29ms
+ ✓ tests/api/auth.test.ts > OTP login > rate-limits code requests per phone 22ms
+ ✓ tests/api/auth.test.ts > OTP login > customer login does not create a business 22ms
+ ✓ tests/api/auth.test.ts > JWT and refresh tokens > rejects missing, malformed, wrongly signed, alg=none and wrong-audience tokens 13ms
+ ✓ tests/api/auth.test.ts > JWT and refresh tokens > rejects an expired access token 3ms
+ ✓ tests/api/auth.test.ts > JWT and refresh tokens > rotates refresh tokens and revokes the family when an old one is reused 48ms
+ ✓ tests/api/auth.test.ts > JWT and refresh tokens > logout revokes the refresh token 36ms
+ ✓ tests/api/auth.test.ts > role-based access and onboarding > a customer cannot use owner endpoints 24ms
+ ✓ tests/api/auth.test.ts > role-based access and onboarding > onboarding: language (one of six) then spoken name 69ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 1. A cannot list B's customers 9ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 2. A cannot read B's customer by id (404, not 403, so existence is not leaked) 6ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 3. A cannot update B's customer by id 10ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 4. a tenantId supplied in the body, query or a header is ignored 11ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 5. a query without tenant context is refused (fail closed) 1ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 6. uniqueness is per tenant: A may reuse B's customer phone, but not its own twice 13ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 8. A cannot read B's invoice by id or number, nor see it in lists or reports 32ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 9. A cannot record a payment, reminder or invoice against B's customer 15ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 10. A cannot sell or change stock of B's product 37ms
+ ✓ tests/api/tenantIsolation.test.ts > tenant isolation > 7. a forged token for B signed with the wrong key is rejected 3ms
+ ✓ tests/api/catalogue.test.ts > suppliers > creates, searches and refuses a duplicate phone 29ms
+ ✓ tests/api/catalogue.test.ts > suppliers > validates input 7ms
+ ✓ tests/api/catalogue.test.ts > products > creates a product with opening stock (recorded as a stock transaction) 24ms
+ ✓ tests/api/catalogue.test.ts > products > refuses a duplicate name in the same business (normalised) 5ms
+ ✓ tests/api/catalogue.test.ts > products > updates price and searches 17ms
+ ✓ tests/api/catalogue.test.ts > inventory > stock.add with a price ("add 50 packets of tea at Rs 400 each") 14ms
+ ✓ tests/api/catalogue.test.ts > inventory > stock.reduce, and refuses taking more than is in stock 22ms
+ ✓ tests/api/catalogue.test.ts > inventory > stock.adjust sets the counted quantity and records the difference 17ms
+ ✓ tests/api/catalogue.test.ts > inventory > rejects zero/negative quantities and unknown products 10ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > stamps tenantId from context on save 4ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > fails closed: query without tenant context is refused 4ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > fails closed: save without tenant context is refused 1ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > only returns the current tenant's documents 5ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > refuses a filter that names another tenant 1ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > cannot update or delete another tenant's document by id 10ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > refuses moving a document to another tenant 1ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > scopes aggregate pipelines 7ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > stamps insertMany and refuses foreign tenantId in it 5ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > refuses unsafe operations (bulkWrite, estimatedDocumentCount) 1ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > enforces per-tenant uniqueness 2ms
+ ✓ tests/unit/tenantPlugin.test.ts > tenantPlugin > customer scope requires a customer login 0ms
+ ✓ tests/api/security.test.ts > security hardening > sends secure headers and hides the framework 15ms
+ ✓ tests/api/security.test.ts > security hardening > CORS allows the web origin and not others 7ms
+ ✓ tests/api/security.test.ts > security hardening > propagates a request id 5ms
+ ✓ tests/api/security.test.ts > security hardening > rejects oversized and malformed JSON bodies 13ms
+ ✓ tests/api/security.test.ts > security hardening > does not accept query-operator injection in JSON fields 4ms
+ ✓ tests/api/security.test.ts > security hardening > API responses are not cacheable and errors have one shape 6ms
+ ✓ tests/api/security.test.ts > security hardening > readiness reports dependencies 3ms
+ ✓ tests/unit/text.test.ts > normalizePhone > 03001234567 -> +923001234567 1ms
+ ✓ tests/unit/text.test.ts > normalizePhone > 0300-1234567 -> +923001234567 0ms
+ ✓ tests/unit/text.test.ts > normalizePhone > +92 300 1234567 -> +923001234567 0ms
+ ✓ tests/unit/text.test.ts > normalizePhone > 923001234567 -> +923001234567 0ms
+ ✓ tests/unit/text.test.ts > normalizePhone > rejects 12345 0ms
+ ✓ tests/unit/text.test.ts > normalizePhone > rejects 04212345678 0ms
+ ✓ tests/unit/text.test.ts > normalizePhone > rejects +14155550100 0ms
+ ✓ tests/unit/text.test.ts > normalizePhone > rejects  0ms
+ ✓ tests/unit/text.test.ts > normalizePhone > rejects 0300123456 0ms
+ ✓ tests/unit/text.test.ts > normalizeName > drops honorifics and punctuation 0ms
+ ✓ tests/unit/text.test.ts > phone masking in logs > masks 0ms
+ ✓ tests/unit/text.test.ts > phone masking in logs > scrubs phones inside strings 0ms
+ Test Files  7 passed (7)
+      Tests  88 passed (88)
+   Start at  10:48:16
+   Duration  6.62s (tests 53%, setup 42%, import 3%, transform 2%)
+    Isolate  7 workers spawned · ~101ms startup each (spawn + environment, per file)
+             at least ~604ms faster with isolate: false — reuses workers across files instead of one per file

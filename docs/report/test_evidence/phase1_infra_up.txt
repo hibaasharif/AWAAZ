@@ -1,0 +1,15 @@
+﻿# docker compose ps — 2026-12-16T08:49:25
+Docker client 29.10.1, server 29.10.1
+NAME            IMAGE                COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+awaaz-kafka-1   apache/kafka:3.9.1   "/__cacert_entrypoin…"   kafka     57 seconds ago   Up 55 seconds (healthy)   127.0.0.1:29092->29092/tcp
+awaaz-mongo-1   mongo:8.0            "docker-entrypoint.s…"   mongo     57 seconds ago   Up 55 seconds (healthy)   127.0.0.1:27017->27017/tcp
+awaaz-redis-1   redis:7.4-alpine     "docker-entrypoint.s…"   redis     57 seconds ago   Up 55 seconds (healthy)   127.0.0.1:6379->6379/tcp
+CONTAINER ID   NAME            CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+e0efbed05c86   awaaz-redis-1   0.88%     18.23MiB / 1.916GiB   0.93%     1.95kB / 126B   31.5MB / 0B      6
+15aa20cdff58   awaaz-kafka-1   3.85%     446.1MiB / 1.916GiB   22.74%    1.78kB / 126B   135MB / 635kB    110
+4e7a994212e6   awaaz-mongo-1   1.47%     257.9MiB / 1.916GiB   13.14%    1.65kB / 126B   126MB / 1.18MB   77
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          3         3         1.91GB    0B (0%)
+Containers      3         3         221.2kB   0B (0%)
+Local Volumes   6         6         210.4MB   0B (0%)
+Build Cache     0         0         0B        0B

@@ -1,0 +1,1495 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Awaaz intent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "actions"
+  ],
+  "properties": {
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Add a new customer",
+            "properties": {
+              "type": {
+                "const": "customer.create"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "phone"
+                ],
+                "properties": {
+                  "name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "customer name"
+                  },
+                  "phone": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "mobile number, digits only"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Change a customer's name or phone",
+            "properties": {
+              "type": {
+                "const": "customer.update"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "customerName",
+                  "newName",
+                  "phone"
+                ],
+                "properties": {
+                  "customerName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "current customer name"
+                  },
+                  "newName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "new name"
+                  },
+                  "phone": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "new mobile number"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Add a new supplier",
+            "properties": {
+              "type": {
+                "const": "supplier.create"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "phone"
+                ],
+                "properties": {
+                  "name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "supplier name"
+                  },
+                  "phone": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "mobile number, digits only"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Add a new product",
+            "properties": {
+              "type": {
+                "const": "product.create"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "unit",
+                  "price",
+                  "stockQty"
+                ],
+                "properties": {
+                  "name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "product name"
+                  },
+                  "unit": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "piece",
+                          "packet",
+                          "kg",
+                          "gram",
+                          "litre",
+                          "metre",
+                          "dozen",
+                          "box",
+                          "bag",
+                          "bottle",
+                          "suit"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "unit"
+                  },
+                  "price": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "selling price per unit"
+                  },
+                  "stockQty": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "opening stock"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Change a product's price, name or unit",
+            "properties": {
+              "type": {
+                "const": "product.update"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "productName",
+                  "price",
+                  "newName",
+                  "unit"
+                ],
+                "properties": {
+                  "productName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "current product name"
+                  },
+                  "price": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "new selling price per unit"
+                  },
+                  "newName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "new name"
+                  },
+                  "unit": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "piece",
+                          "packet",
+                          "kg",
+                          "gram",
+                          "litre",
+                          "metre",
+                          "dozen",
+                          "box",
+                          "bag",
+                          "bottle",
+                          "suit"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "unit"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Stock came in",
+            "properties": {
+              "type": {
+                "const": "stock.add"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "productName",
+                  "qty",
+                  "unitPrice"
+                ],
+                "properties": {
+                  "productName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "product name"
+                  },
+                  "qty": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "quantity added"
+                  },
+                  "unitPrice": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "selling price per unit, if said"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Stock went out (damaged, used, lost)",
+            "properties": {
+              "type": {
+                "const": "stock.reduce"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "productName",
+                  "qty",
+                  "reason"
+                ],
+                "properties": {
+                  "productName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "product name"
+                  },
+                  "qty": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "quantity removed"
+                  },
+                  "reason": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "reason"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Set stock to the counted quantity",
+            "properties": {
+              "type": {
+                "const": "stock.adjust"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "productName",
+                  "qty"
+                ],
+                "properties": {
+                  "productName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "product name"
+                  },
+                  "qty": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "counted quantity now in stock"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Sale to a customer (creates a bill)",
+            "properties": {
+              "type": {
+                "const": "invoice.create"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "customerName",
+                  "items"
+                ],
+                "properties": {
+                  "customerName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "customer name"
+                  },
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "description": "items sold",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "productName",
+                        "qty",
+                        "unitPrice"
+                      ],
+                      "properties": {
+                        "productName": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "product or item name"
+                        },
+                        "qty": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "quantity; 1 if the owner says \"a\" or \"one\""
+                        },
+                        "unitPrice": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "price per unit in rupees, only if the owner said it"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Discount on a bill",
+            "properties": {
+              "type": {
+                "const": "invoice.discount"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "customerName",
+                  "amount",
+                  "invoiceNumber"
+                ],
+                "properties": {
+                  "customerName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "customer name"
+                  },
+                  "amount": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "discount in rupees"
+                  },
+                  "invoiceNumber": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "bill number like INV-000012, if said"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Customer paid money",
+            "properties": {
+              "type": {
+                "const": "payment.record"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "customerName",
+                  "amount",
+                  "method"
+                ],
+                "properties": {
+                  "customerName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "customer name"
+                  },
+                  "amount": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "amount paid in rupees"
+                  },
+                  "method": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "cash",
+                          "bank",
+                          "easypaisa",
+                          "jazzcash",
+                          "other"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "how they paid"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Send money to a person/customer and generate a payment receipt (raseed)",
+            "properties": {
+              "type": {
+                "const": "payment.send"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "customerName",
+                  "amount",
+                  "phone",
+                  "method",
+                  "note"
+                ],
+                "properties": {
+                  "customerName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "recipient name"
+                  },
+                  "amount": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "amount sent in rupees"
+                  },
+                  "phone": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "recipient mobile number, if said"
+                  },
+                  "method": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "cash",
+                          "bank",
+                          "easypaisa",
+                          "jazzcash",
+                          "other"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "how it was sent"
+                  },
+                  "note": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "short note or reason"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Send a payment reminder to a customer",
+            "properties": {
+              "type": {
+                "const": "reminder.send"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "customerName"
+                ],
+                "properties": {
+                  "customerName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "customer name"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Bought stock from a supplier",
+            "properties": {
+              "type": {
+                "const": "purchase.record"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "supplierName",
+                  "items"
+                ],
+                "properties": {
+                  "supplierName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "supplier name"
+                  },
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "description": "items bought",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "productName",
+                        "qty",
+                        "unitCost"
+                      ],
+                      "properties": {
+                        "productName": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "product name"
+                        },
+                        "qty": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "quantity"
+                        },
+                        "unitCost": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "cost per unit in rupees"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Shop expense (rent, bills, salary, ...)",
+            "properties": {
+              "type": {
+                "const": "expense.record"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "category",
+                  "amount",
+                  "note"
+                ],
+                "properties": {
+                  "category": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "rent",
+                          "electricity",
+                          "gas",
+                          "water",
+                          "salary",
+                          "transport",
+                          "repair",
+                          "food",
+                          "phone",
+                          "other"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "expense type"
+                  },
+                  "amount": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "amount in rupees"
+                  },
+                  "note": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "short note"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Find customers",
+            "properties": {
+              "type": {
+                "const": "customer.search"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "query"
+                ],
+                "properties": {
+                  "query": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "name to look for"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Find suppliers",
+            "properties": {
+              "type": {
+                "const": "supplier.search"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "query"
+                ],
+                "properties": {
+                  "query": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "name to look for"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Find products / check stock of a product",
+            "properties": {
+              "type": {
+                "const": "product.search"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "query"
+                ],
+                "properties": {
+                  "query": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "product name"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "List bills",
+            "properties": {
+              "type": {
+                "const": "invoice.search"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "customerName",
+                  "status"
+                ],
+                "properties": {
+                  "customerName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "customer name"
+                  },
+                  "status": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "unpaid",
+                          "partly_paid",
+                          "paid"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "bill status"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Show one bill (by number, or a customer's last bill)",
+            "properties": {
+              "type": {
+                "const": "invoice.get"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "invoiceNumber",
+                  "customerName"
+                ],
+                "properties": {
+                  "invoiceNumber": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "bill number like INV-000012"
+                  },
+                  "customerName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "customer name, for their last bill"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Sales of a day",
+            "properties": {
+              "type": {
+                "const": "report.daily_sales"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "date"
+                ],
+                "properties": {
+                  "date": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "\"today\", \"yesterday\" or YYYY-MM-DD"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Who owes money / total dues",
+            "properties": {
+              "type": {
+                "const": "report.pending_dues"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Best customers by spending",
+            "properties": {
+              "type": {
+                "const": "report.best_customer"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "period"
+                ],
+                "properties": {
+                  "period": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "today",
+                          "week",
+                          "month",
+                          "all"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "period"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Stock report / low stock",
+            "properties": {
+              "type": {
+                "const": "report.inventory"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Summary of the business day",
+            "properties": {
+              "type": {
+                "const": "report.daily_summary"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "date"
+                ],
+                "properties": {
+                  "date": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "\"today\", \"yesterday\" or YYYY-MM-DD"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "A business request this app cannot do",
+            "properties": {
+              "type": {
+                "const": "unsupported"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "request"
+                ],
+                "properties": {
+                  "request": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "what was asked, in English"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "params"
+            ],
+            "description": "Not about the business (chat, weather, jokes, ...)",
+            "properties": {
+              "type": {
+                "const": "unrelated"
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "x-catalogue": {
+    "customer.create": {
+      "kind": "change",
+      "description": "Add a new customer"
+    },
+    "customer.update": {
+      "kind": "change",
+      "description": "Change a customer's name or phone"
+    },
+    "supplier.create": {
+      "kind": "change",
+      "description": "Add a new supplier"
+    },
+    "product.create": {
+      "kind": "change",
+      "description": "Add a new product"
+    },
+    "product.update": {
+      "kind": "change",
+      "description": "Change a product's price, name or unit"
+    },
+    "stock.add": {
+      "kind": "change",
+      "description": "Stock came in"
+    },
+    "stock.reduce": {
+      "kind": "change",
+      "description": "Stock went out (damaged, used, lost)"
+    },
+    "stock.adjust": {
+      "kind": "change",
+      "description": "Set stock to the counted quantity"
+    },
+    "invoice.create": {
+      "kind": "change",
+      "description": "Sale to a customer (creates a bill)"
+    },
+    "invoice.discount": {
+      "kind": "change",
+      "description": "Discount on a bill"
+    },
+    "payment.record": {
+      "kind": "change",
+      "description": "Customer paid money"
+    },
+    "payment.send": {
+      "kind": "change",
+      "description": "Send money to a person/customer and generate a payment receipt (raseed)"
+    },
+    "reminder.send": {
+      "kind": "change",
+      "description": "Send a payment reminder to a customer"
+    },
+    "purchase.record": {
+      "kind": "change",
+      "description": "Bought stock from a supplier"
+    },
+    "expense.record": {
+      "kind": "change",
+      "description": "Shop expense (rent, bills, salary, ...)"
+    },
+    "customer.search": {
+      "kind": "query",
+      "description": "Find customers"
+    },
+    "supplier.search": {
+      "kind": "query",
+      "description": "Find suppliers"
+    },
+    "product.search": {
+      "kind": "query",
+      "description": "Find products / check stock of a product"
+    },
+    "invoice.search": {
+      "kind": "query",
+      "description": "List bills"
+    },
+    "invoice.get": {
+      "kind": "query",
+      "description": "Show one bill (by number, or a customer's last bill)"
+    },
+    "report.daily_sales": {
+      "kind": "query",
+      "description": "Sales of a day"
+    },
+    "report.pending_dues": {
+      "kind": "query",
+      "description": "Who owes money / total dues"
+    },
+    "report.best_customer": {
+      "kind": "query",
+      "description": "Best customers by spending"
+    },
+    "report.inventory": {
+      "kind": "query",
+      "description": "Stock report / low stock"
+    },
+    "report.daily_summary": {
+      "kind": "query",
+      "description": "Summary of the business day"
+    },
+    "unsupported": {
+      "kind": "none",
+      "description": "A business request this app cannot do"
+    },
+    "unrelated": {
+      "kind": "none",
+      "description": "Not about the business (chat, weather, jokes, ...)"
+    }
+  }
+}

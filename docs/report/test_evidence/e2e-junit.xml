@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="47.282477">
+<testsuite name="owner-voice-invoice.spec.ts" timestamp="2026-12-22T22:03:18.664Z" hostname="" tests="1" failures="0" skipped="0" time="31.261" errors="0">
+<testcase name="owner: login → onboarding → mock voice command → confirm → invoice; customer sees it live" classname="owner-voice-invoice.spec.ts" time="31.261">
+</testcase>
+</testsuite>
+</testsuites>
